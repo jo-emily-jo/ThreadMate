@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>ThreadMate</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- HOME -->
+    <section id="screen-home" class="screen" data-active="true">
+      <header class="header">
+        <h1 class="logo">ThreadMate</h1>
+        <p class="tagline">스하리 정산 도와드려요</p>
+      </header>
+
+      <div class="card status-card">
+        <div class="status-row">
+          <span class="status-label">팔로워</span>
+          <span class="status-value" id="status-followers">아직 없어요</span>
+        </div>
+        <div class="status-divider"></div>
+        <div class="status-row">
+          <span class="status-label">팔로잉</span>
+          <span class="status-value" id="status-following">아직 없어요</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-secondary" id="btn-collect-followers">
+          팔로워 명단 가져오기
+        </button>
+        <button class="btn btn-secondary" id="btn-collect-following">
+          팔로잉 명단 가져오기
+        </button>
+        <button class="btn btn-primary" id="btn-analyze" disabled>
+          정산하기
+        </button>
+      </div>
+
+      <div class="hint" id="hint">
+        본인 프로필에서 팔로워 또는 팔로잉 모달을 연 채로 눌러주세요.
+      </div>
+
+      <div class="footer">
+        <button class="btn-text" id="btn-reset">초기화</button>
+      </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="screen-progress" class="screen">
+      <div class="progress-content">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="progress-label" id="progress-label">모으는 중...</p>
+        <p class="progress-count"><span id="progress-count">0</span>명</p>
+        <p class="progress-hint">
+          모달이 알아서 스크롤돼요.<br />그대로 두시면 됩니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="screen-result" class="screen">
+      <header class="result-header">
+        <button class="btn-icon" id="btn-back" aria-label="뒤로">←</button>
+        <h2>정산 결과</h2>
+      </header>
+
+      <!-- 메인: Followers who left (뒷삭) -->
+      <div class="main-section">
+        <div class="main-head">
+          <span class="main-label">Followers who left</span>
+          <span class="main-count" id="count-mukti">0</span>
+        </div>
+        <p class="main-desc" id="desc-mukti">
+          맞팔이었다가 본인만 몰래 언팔한 계정이에요.
+        </p>
+        <ul class="user-list" id="list-mukti"></ul>
+      </div>
+
+      <!-- 보조: Not following back (일방 팔로우) -->
+      <details class="sub-section" id="sub-not-following">
+        <summary class="sub-summary">
+          <span class="sub-label">Not following back</span>
+          <span class="sub-sep" aria-hidden="true">·</span>
+          <span class="sub-count" id="count-not-following">0</span>
+          <span class="sub-chevron" aria-hidden="true">▾</span>
+        </summary>
+        <p class="sub-desc">내가 팔로우하는데 답례가 없는 계정이에요.</p>
+        <ul class="user-list user-list--sub" id="list-not-following"></ul>
+      </details>
+
+      <p class="accuracy-note">
+        스레드의 카운트와 실제 명단이 1–3명 차이날 수 있어요.
+        비공개·정지·추천 영역 차이로 인한 정상 동작입니다.
+      </p>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

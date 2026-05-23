@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "ThreadMate — 스하리 정산기",
+  "short_name": "ThreadMate",
+  "version": "0.2.0",
+  "description": "스레드 팔로워/팔로잉을 비교해 뒷삭과 일방 팔로우를 찾아드려요. 본인 세션에서 페이지를 스크롤하는 방식만 사용합니다.",
+  "action": {
+    "default_title": "ThreadMate",
+    "default_popup": "popup/popup.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://www.threads.com/*",
+    "https://www.threads.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.threads.com/*",
+        "https://www.threads.net/*"
+      ],
+      "js": ["content/scraper.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
